@@ -35,7 +35,7 @@ h1,h2,h3{font-family:"Barlow Condensed","DejaVu Sans Condensed",Impact,sans-seri
 .tag{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--grey);display:inline-flex;align-items:center;gap:12px;margin-bottom:26px}
 .tag i{width:12px;height:12px;background:var(--turq);animation:bl 1.1s steps(1) infinite}
 @keyframes bl{50%{opacity:.2}}
-h1{font-size:clamp(64px,12vw,176px);letter-spacing:.01em;color:var(--grey);white-space:nowrap}
+h1{font-size:clamp(56px,9.6vw,150px);letter-spacing:.01em;color:var(--grey);white-space:nowrap}
 h1 .l{display:inline-block;opacity:0;transform:translateY(.25em);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 h1 .t{color:var(--terra)}
 @keyframes up{to{opacity:1;transform:none}}
@@ -188,7 +188,7 @@ footer{position:relative;z-index:2;text-align:center;padding:36px 20px 50px;font
 var TERRA="#C15B46",GREY="#ABA6A3",TURQ="#49DDE4";
 var RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var DPR=Math.min(window.devicePixelRatio||1,2);
-function fit(c){var r=c.getBoundingClientRect();c.width=Math.max(1,r.width*DPR);c.height=Math.max(1,r.height*DPR);return r}
+function fit(c){var r=c.getBoundingClientRect(),w=Math.max(1,Math.round(r.width*DPR)),h=Math.max(1,Math.round(r.height*DPR));if(c.width!==w||c.height!==h){c.width=w;c.height=h}return r}
 
 /* ---- name letters ---- */
 var nm=document.getElementById("name"),txt="YOSEIF TEKA";
@@ -288,7 +288,9 @@ sizeAll();addEventListener("resize",sizeAll);
 var vis={gears:false,ring:true,wave:true};
 var vo=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting})},{threshold:0});
 ["gears","ring","wave"].forEach(function(id){vo.observe(document.getElementById(id))});
+var szT=0;
 function frame(t){
+ if(t-szT>400){szT=t;sizeAll()}
  drawBg(t);if(vis.ring)drawRing(t);if(vis.wave)drawWave(t);if(vis.gears)drawGears(t);drawFig(t);
  if(!RM)requestAnimationFrame(frame);
 }
